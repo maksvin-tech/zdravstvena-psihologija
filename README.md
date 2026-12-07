@@ -4,6 +4,7 @@ Interaktivni materijali za vježbe iz kolegija Zdravstvena psihologija (Fizioter
 
 - Test poznavanja psihologije (30 tvrdnji, T/N)
 - Analiza teksta One fine day: lov na reakcije na stres, stresometar i provjera
+- Mjerenje boli: skraćeni Melzack-McGillov upitnik o boli (bol.html)
 
 Stranica: https://maksvin-tech.github.io/zdravstvena-psihologija/
 
