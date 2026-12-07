@@ -6,6 +6,10 @@ Interaktivni materijali za vježbe iz kolegija Zdravstvena psihologija (Fizioter
 - Analiza teksta One fine day: lov na reakcije na stres, stresometar i provjera
 - Mjerenje boli: skraćeni Melzack-McGillov upitnik o boli (bol.html)
 
-Stranica: https://maksvin-tech.github.io/zdravstvena-psihologija/
+Početna stranica s vježbama po danima: https://maksvin-tech.github.io/zdravstvena-psihologija/
+
+- `index.html` – početna stranica (1., 2. i 3. dan)
+- `dan-1.html` – test i analiza One fine day (stari linkovi `#test` i `#analiza` preusmjeravaju ovamo)
+- `bol.html` – Melzack-McGillov upitnik
 
 Odgovori ostaju samo u pregledniku studenta i nikamo se ne šalju.
