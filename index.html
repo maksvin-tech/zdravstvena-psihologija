@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zdravstvena psihologija – vježbe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear classroom worksheet, phone-first
+   IDEA: the paper answer sheet, reborn as big thumb-sized T / N keys
+   PICTURE: the worksheet itself — 30 statement cards, then the story and four reaction columns
+   COLOUR and TYPE: white sheet, deep ink, sky-blue fields, raspberry accent for T, slate for N; Literata titles, Inter text
+   LAYOUT: one column up to 720px, sticky tab bar with live progress */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#17191f,#eceef3);--mute:light-dark(#5b6070,#a3a9b8);--sky:light-dark(#e3eef8,#18222f);--line:light-dark(#d7dde6,#2a3340);--card:light-dark(#ffffff,#161b23);--t:light-dark(#c8324b,#ff6f86);--n:light-dark(#2f4f7a,#8fb3e6);--acc:light-dark(#c8324b,#ff6f86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);padding:28px 0 22px}
+.kick{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.top h1{font-size:clamp(28px,7vw,40px)}
+.top p{margin:10px 0 0;color:var(--mute);max-width:60ch}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+.tab{flex:1;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;font-weight:600;font-size:15px;line-height:1.2}
+.tab small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:inherit;opacity:.75}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+</style>
+<header class="top"><div class="wrap">
+  <div class="kick">Zdravstvena psihologija · Fizioterapija, izvanredni studij</div>
+  <h1>Vježbe iz zdravstvene psihologije</h1>
+  <p>Rješavajte na mobitelu. Odgovori ostaju samo na vašem uređaju i nikamo se ne šalju.</p>
+</div></header>
+<nav class="tabs" aria-label="Dijelovi vježbi"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" id="tab-test" data-v="test">Test poznavanja psihologije<small id="tprog">0 / 30</small></button>
+  <button class="tab" role="tab" id="tab-analiza" data-v="analiza">Analiza: One fine day<small id="aprog">0 upisanih reakcija</small></button>
+</div><div class="bar"><i id="pbar"></i></div></nav>
+
+<style>
+.view{padding:22px 0 48px}.view[hidden]{display:none}
+.intro{background:var(--sky);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.intro b{display:block;margin-bottom:2px}
+.q{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.q .no{font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:1px}
+.q p{margin:0;font-size:17px}
+.tn{grid-column:2;display:flex;gap:10px;margin-top:8px}
+.tn button{flex:1;max-width:150px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+.tn button[aria-pressed=true].bt{background:var(--t);border-color:var(--t);color:#fff}
+.tn button[aria-pressed=true].bn{background:var(--n);border-color:var(--n);color:#fff}
+.part{font-size:13px;font-weight:600;color:var(--mute);margin:26px 0 0}
+.sum{margin-top:26px;border:2px solid var(--ink);border-radius:16px;padding:18px}
+.sum h2{font-size:24px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.num{border-radius:12px;background:var(--sky);padding:12px;text-align:center}
+.num b{display:block;font-size:clamp(30px,9vw,44px);font-family:Literata,serif;line-height:1}
+.num span{font-size:13px;color:var(--mute)}
+.num.t b{color:var(--t)}.num.n b{color:var(--n)}
+.miss{margin:12px 0 0;font-size:15px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:14px;color:var(--mute);min-height:1.4em;margin-top:8px}
+</style>
+<main class="wrap">
+<section class="view" id="v-test" role="tabpanel" aria-labelledby="tab-test">
+  <div class="intro"><b>Uputa</b>Pred vama je 30 tvrdnji o različitim psihološkim temama. Odaberite <strong>T</strong> ako smatrate da je tvrdnja točna, a <strong>N</strong> ako je netočna. Ako niste sigurni, odaberite odgovor koji vam se čini prihvatljivijim.</div>
+  <div id="qs"></div>
+  <div class="sum" id="sum">
+    <h2>Pregled odgovora</h2>
+    <div class="nums">
+      <div class="num t"><b id="cT">0</b><span>Zbroj T</span></div>
+      <div class="num n"><b id="cN">0</b><span>Zbroj N</span></div>
+      <div class="num"><b id="cO">30</b><span>Bez odgovora</span></div>
+    </div>
+    <p class="miss" id="miss"></p>
+    <div class="row">
+      <button class="btn pri" id="toA">Dalje na analizu teksta</button>
+      <button class="btn" id="resetT">Obriši odgovore</button>
+    </div>
+  </div>
+</section>
+
+<style>
+:root{--F:light-dark(#c8324b,#ff7a8f);--E:light-dark(#c96b12,#f5a75a);--K:light-dark(#2f5b94,#8fb3e6);--P:light-dark(#2b7d6c,#6fd0b9);--Fb:light-dark(#fbe3e7,#3a1820);--Eb:light-dark(#fcebd8,#3a2814);--Kb:light-dark(#e1ebf8,#172638);--Pb:light-dark(#dcf1ec,#12302a)}
+.steps{display:flex;gap:6px;margin:0 0 18px;overflow-x:auto}
+.steps button{flex:1 0 auto;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.steps button[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:0 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+.story{font-family:Literata,Georgia,serif;font-size:17px;line-height:1.85;margin:0 0 18px}
+.story p{margin:0 0 14px}
+.cl{cursor:pointer;border-bottom:1.5px dotted var(--mute);border-radius:4px;padding:1px 1px;-webkit-tap-highlight-color:transparent}
+.cl:hover{background:var(--sky)}
+.cl[data-c]{border-bottom:3px solid var(--cc);background:var(--cb)}
+.cl[data-c]::after{content:attr(data-lab);font:700 11px/1 Inter,sans-serif;color:#fff;background:var(--cc);border-radius:4px;padding:2px 4px;margin-left:4px;vertical-align:2px}
+.cl.sel{outline:3px solid var(--ink);outline-offset:1px}
+.chk .cl{cursor:default}
+.chk .cl.ok::after{content:"✓ " attr(data-lab)}
+.chk .cl.bad{text-decoration:line-through;text-decoration-thickness:1.5px}
+.chk .cl.bad::after{content:"✗ " attr(data-lab) " → " attr(data-key);background:var(--ink);color:var(--bg)}
+.chk .cl.miss{border-bottom:3px dashed var(--kc);background:none}
+.chk .cl.miss::after{content:"propušteno: " attr(data-key);background:none;color:var(--kc);border:1px solid var(--kc)}
+.chk .cl.alt::after{content:"≈ " attr(data-lab) " · za raspravu"}
+.counter{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.counter b{font-variant-numeric:tabular-nums}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgb(0 0 0/.18);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .22s}
+.sheet.open{transform:none}
+.sheet .in{max-width:720px;margin:0 auto}
+.sheet .shq{display:block;font-family:Literata,serif;font-size:15px;color:var(--mute);margin:0 0 10px;max-height:4.6em;overflow:auto}
+.sheet .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet .g button{min-height:52px;border-radius:12px;border:2px solid var(--cc);background:var(--cb);font-weight:700;font-size:15px;line-height:1.15;padding:4px 8px}
+.sheet .g .no{grid-column:1/-1;border-color:var(--line);background:none;font-weight:600;min-height:46px}
+.meter{display:grid;gap:4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 3ch;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow label{font-size:15px}.mrow label b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.mrow output{font:700 22px Literata,serif;text-align:right;font-variant-numeric:tabular-nums}
+.mrow input{grid-column:1/-1;width:100%;height:36px;accent-color:var(--acc)}
+.fig{position:relative;height:240px;margin:18px 0 8px;border-radius:14px;background:var(--sky)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.score div{background:var(--sky);border-radius:12px;padding:12px;text-align:center}
+.score b{display:block;font:700 clamp(28px,8vw,40px)/1 Literata,serif}
+.score span{font-size:13px;color:var(--mute)}
+.disc{border:2px solid var(--ink);border-radius:16px;padding:16px 18px;margin:18px 0}
+.disc h3{margin:0 0 8px;font-family:Literata,serif;font-size:20px}
+.disc ol{margin:0;padding-left:1.3em}.disc li{margin:6px 0}
+.small{font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-analiza" role="tabpanel" aria-labelledby="tab-analiza" hidden>
+  <div class="steps" role="tablist" aria-label="Koraci">
+    <button data-s="1">1 · Lov na reakcije</button>
+    <button data-s="2">2 · Stresometar</button>
+    <button data-s="3">3 · Provjera</button>
+  </div>
+
+  <div id="s1">
+    <div class="intro"><b>Lov na reakcije</b>Pročitajte kako jedna žena opisuje svoj „savršen” dan. Dodirnite dio rečenice u kojem prepoznajete <strong>reakciju na stres</strong> i odredite koja je vrsta. Pazite: nije sve reakcija. Neki dijelovi opisuju sam stresor, tj. ono što joj se događa.</div>
+    <div class="legend" id="leg"></div>
+    <article class="story" id="story"></article>
+    <div class="counter"><span>Označeno: <b id="nTag">0</b> reakcija</span><button class="btn pri" data-s="2">Dalje: stresometar</button></div>
+  </div>
+
+  <div id="s2" hidden>
+    <div class="intro"><b>Stresometar</b>Kako se njezin stres mijenjao tijekom dana? Za svaki trenutak procijenite razinu stresa od 0 (potpuno mirna) do 10 (izvan sebe). Krivulja se crta dok pomičete klizače.</div>
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Krivulja stresa tijekom dana"></svg></div>
+    <p class="small" id="peak"></p>
+    <div class="meter" id="meter"></div>
+    <div class="counter"><span class="small">Gdje je vrhunac i što ga je izazvalo?</span><button class="btn pri" data-s="3">Dalje: provjera</button></div>
+  </div>
+
+  <div id="s3" hidden>
+    <div class="intro" id="preChk"><b>Provjera</b>Usporedite svoje oznake s prijedlogom rješenja. Neki su dijelovi teksta dvoznačni; oni su označeni kao „za raspravu” i priznaju se oba odgovora.<div class="row"><button class="btn pri" id="doChk">Prikaži rješenje u tekstu</button></div></div>
+    <div id="res" hidden>
+      <div class="score"><div><b id="rOk">0</b><span>točno razvrstano</span></div><div><b id="rMiss">0</b><span>propušteno</span></div><div><b id="rBad">0</b><span>pogrešno</span></div></div>
+      <div class="legend" id="leg2"></div>
+      <article class="story chk" id="story2"></article>
+      <div class="row"><button class="btn" id="unChk">Sakrij rješenje i nastavi označavati</button></div>
+    </div>
+    <div class="disc">
+      <h3>Za raspravu u grupi</h3>
+      <ol>
+        <li>Koje su njezine <strong>misli</strong> pojačale stres? Kako biste ih preformulirali?</li>
+        <li>Što joj je pomoglo da se barem malo smiri? Je li to bilo usmjereno na problem ili na emocije?</li>
+        <li>Usporedite svoje krivulje stresa. Zašto se razlikuju kod istih događaja?</li>
+        <li>Koje biste od ovih reakcija mogli primijetiti kod pacijenta na fizioterapiji, a da ih on ne spomene?</li>
+      </ol>
+    </div>
+    <div class="row">
+      <button class="btn pri" id="copy">Kopiraj moje odgovore</button>
+      <button class="btn" id="resetA">Kreni ispočetka</button>
+    </div>
+    <div class="note" id="note" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="Odaberite vrstu reakcije" aria-hidden="true"><div class="in">
+  <div class="shq" id="shq"></div>
+  <div class="g" id="shg"></div>
+</div></div>
+
+<script>
+{
+const Q=["Genijalni ljudi obično su „čudniji” nego ljudi prosječne inteligencije.","Dugi i tanki prsti znače umjetničku prirodu.","U ljudskom ponašanju ima mnogo instinktivnog.","Ljudi koji polako uče zapamte više nego oni koji uče brzo.","Psiholog je osoba koja je trenirana da psihoanalizira ljude.","Kada netko radi nekoliko sati, uvijek je bolje da uzme malo dugih odmora nego puno kratkih.","Čovjek uvijek zna koji ga motivi vode u nekoj akciji.","Postoji jasna granica između normalnog i duševno bolesnog čovjeka.","Vrlo inteligentna djeca obično su slaba i nerazvijena.","Iz nekih crta na dlanu može se ustanoviti čovjekov karakter i budućnost.","Ako pažljivo motrimo izraz lica nekog čovjeka, možemo dobro procijeniti njegove ambicije.","Visoko čelo pokazuje intelektualnu superiornost.","Prosječna inteligencija žena niža je od prosječne inteligencije muškaraca.","Djeca se rađaju s urođenim znanjem o tome što je dobro, a što je zlo.","Ukoliko gledate u nečija leđa ta osoba će se poslije nekog vremena okrenuti, to je jedan oblik telepatije.","Trinaest je nesretan broj.","Čovjekov karakter može se lako procijeniti na osnovi pojedinih oblika građe lubanje.","Utjecaj zvijezda u trenutku rođenja određuje čovjekove osobine.","Razvoj inteligencije kod djece ne ovisi bitno o okolini u kojoj dijete raste.","Mnogi slavni ljudi bili su kao djeca mentalno zaostali.","Neke životinje su jednako toliko inteligentne kao prosječan čovjek.","Četvrtasta vilica znak je jake volje.","Čovjekova inteligencija može se procijeniti na osnovi izgleda njegova lica.","Žene su po prirodi karakterno bolje od muškaraca.","Osoba koja vas ne gleda u oči vjerojatno je nepoštena.","Sjedište naših emocija je srce.","Psihologija je dio filozofije.","Od svake se bolesti može oboljeti ako se na nju intenzivno misli.","Hipnoza je neznanstvena vještina kojom se služe mađioničari.","Čovjek je više spreman pomoći nekom ako su prisutni drugi ljudi."];
+const CAT={F:"Fiziološka",E:"Emocionalna",K:"Kognitivna",P:"Ponašanje"};
+const CATL={F:"Fiziološka reakcija",E:"Psihološka – emocionalna",K:"Psihološka – kognitivna",P:"Promjena ponašanja"};
+/* [tekst, ključ ("" = nije reakcija), prihvatljiva alternativa] */
+const T=[
+[["Sedam je sati, budilica neumoljivo zvoni","",""],["i treba mi još minuta, dvije da «dođem k sebi».","",""]],
+[["Nakon jednog sata, skačem iz kreveta","P",""],["shvativši da sam zaspala i da ću zakasniti na posao.","",""],["U 9 sati je sastanak koji mi je jako važan, o njemu ovisi posao koji bi mi za neko vrijeme trebao osigurati egzistenciju.","",""],["Osim toga, smatram da nije pristojno kasniti","K","-"],["i jako mi je neugodno kad činim nešto što drugi ne odobravaju.","E",""],["Pomišljam: «Reći će da sam nemarna i neodgovorna.»,","K",""],["i primjećujem kako u meni raste ljutnja, zabrinutost, osjećaj krivnje i strah od posljedica.","E",""]],
+[["Nedostaje mi zraka,","F",""],["a u želucu osjećam lagano treperenje.","F",""],["Pitam se mogu li što učiniti da zakasnim što manje i zaključujem da su stvari ipak donekle pod kontrolom.","K",""],["Odustajem od doručka i šminkanja","P",""],["i dok mahnito prebirem po ormaru tražeći što ću obući,","P",""],["shvatim da neću ništa postići ako nastavim «šiziti».","K",""],["Odlučim se na brzinu istuširati i tako makar malo smanjiti napetost koju osjećam u želucu.","P","F"],["Nešto prije 9 sati istrčavam iz kuće.","P",""]],
+[["Ulijećem u zgradu gdje radim","P","-"],["sretna što sam zakasnila «samo» dvadeset minuta","E",""],["i vidim da sam tamo jedina. Sastanak je otkazan, a nitko me o tome nije obavijestio.","",""],["Svjesna sam da je dogovor o važnom poslu odgođen za neizvjesno vrijeme.","K","-"],["Osim toga, nepotrebno sam jurila i pritom se užasno nervirala.","E",""],["Sve u svemu, pomišljam kako su opet od mene napravili budalu.","K",""]],
+[["Onako ljuta","E",""],["i s osjećajem da će mi glava puknuti","F",""],["odlazim u banku, a na vratima piše: «Od tog i tog dana ova poslovnica radi samo poslije podne.»","",""],["Sad mi je već svega dosta!","E",""],["Moram u trgovinu, a nemam novaca","",""],["i ne preostaje mi ništa drugo nego da krenem u potragu za drugom bankom.","P",""],["U njoj sam nakon 25 minuta čekanja u kilometarskom redu shvatila da nemam osobnu iskaznicu","",""],["i hvata me panika.","E",""],["Ljuta sam što nisam odmah po dolasku u banku provjerila imam li sve potrebne isprave.","E","K"]],
+[["Dakle, nemam novaca, ne znam gdje mi je osobna iskaznica, vremena imam sve manje","",""],["i polako, ali sigurno, gubim osjećaj kontrole nad onim što mi se zbiva.","K",""],["Sve sam ljuća, jadnija, žalosnija i zabrinutija","E",""],["i nekim malim preostalim zrncem snage sjetim se da sam jučer u trgovini plaćala čekom i vjerojatno tamo zaboravila osobnu iskaznicu.","K",""]],
+[["Sreća mi se osmjehnula, našla sam što sam tražila,","",""],["ali sada me dočekuju zatvorena vrata banke jer poslovnica više ne radi do 19,00 već samo do 17,00 sati!","",""],["«E, pa zbilja nemam sreće! Zašto se uvijek sve uroti protiv mene?»","K",""],["pitam se sada već sva izvan sebe","E",""],["i očajna krećem kući.","E","P"],["Ne usudim se dalje opisivati što mi se sve događalo kad sam došla kući","","P"],["jer već i nakon ovoga osjećam lagano treperenje u želucu,","F",""],["usta su mi sve suša i suša,","F",""],["a ljutnja polako prelazi u očaj.","E",""]],
+[["Premda je od toga dana prošlo već dva tjedna još uvijek mi nije lako kad se svega sjetim.","E",""],["No, razmišljajući o tome uviđam da imam i dvije ugodne slike:","K",""],["jedna je razgovor s prijateljicom kad sam se uz kavu do mile volje najadala,","P",""],["a druga se tiče trenutka kad sam odlazila na spavanje sretna što je dan gotov i što je sve skupa moglo biti puno gore.","K","E"]]];
+const CL=[];T.forEach((p,pi)=>p.forEach(c=>CL.push({t:c[0],k:c[1],a:c[2],p:pi})));
+const SC=[["7:00","Budilica zvoni"],["8:00","Shvaća da je zaspala"],["Kod kuće","Žurba, ormar, tuš"],["Na poslu","Sastanak otkazan, nitko joj nije javio"],["Prva banka","Radi samo poslijepodne"],["Druga banka","Red od 25 minuta, nema osobne"],["Trgovina","Pronašla je osobnu"],["Ponovno banka","Zatvoreno u 17 sati"],["Dva tjedna kasnije","Prisjeća se dana"]];
+const KEY="zp-ft-vjezbe-v2";
+let S={a:Array(30).fill(""),tag:{},st:Array(SC.length).fill(null),v:"test",s:1,chk:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.a)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cv=k=>`--cc:var(--${k});--cb:var(--${k}b)`;
+
+function renderQ(){
+  $("qs").innerHTML=Q.map((q,i)=>(i===15?'<p class="part">Drugi dio · tvrdnje 16–30</p>':'')+
+   `<div class="q" id="q${i+1}"><span class="no">${String(i+1).padStart(2,"0")}</span><p>${esc(q)}</p>
+    <div class="tn" role="group" aria-label="Tvrdnja ${i+1}">
+     <button class="bt" data-i="${i}" data-a="T" aria-pressed="${S.a[i]==="T"}">T · točno</button>
+     <button class="bn" data-i="${i}" data-a="N" aria-pressed="${S.a[i]==="N"}">N · netočno</button></div></div>`).join("");
+}
+const legend=()=>Object.keys(CAT).map(k=>`<span><i class="dot" style="background:var(--${k})"></i>${CATL[k]}</span>`).join("");
+function renderStory(){
+  $("leg").innerHTML=legend();
+  let i=0;
+  $("story").innerHTML=T.map(p=>"<p>"+p.map(()=>{const n=i++,c=S.tag[n];
+    return `<span class="cl" role="button" tabindex="0" data-n="${n}"${c?` data-c="${c}" data-lab="${CAT[c]}" style="${cv(c)}"`:""}>${esc(CL[n].t)}</span>`}).join(" ")+"</p>").join("");
+}
+function grade(){
+  let ok=0,miss=0,bad=0;const out=[];
+  CL.forEach((c,n)=>{const g=S.tag[n]||"",alts=c.a==="-"?[""]:c.a?[c.a]:[];
+    let st="";
+    if(!g&&!c.k)st="";
+    else if(g===c.k){st="ok";ok++}
+    else if(alts.includes(g)){st=g?"alt":"";if(g)ok++}
+    else if(!g&&c.k){st="miss";miss++}
+    else{st="bad";bad++}
+    out.push(st)});
+  return {ok,miss,bad,out};
+}
+function renderCheck(){
+  const g=grade();$("rOk").textContent=g.ok;$("rMiss").textContent=g.miss;$("rBad").textContent=g.bad;
+  $("leg2").innerHTML=legend();
+  let i=0;
+  $("story2").innerHTML=T.map(p=>"<p>"+p.map(()=>{const n=i++,c=CL[n],st=g.out[n],u=S.tag[n];
+    if(!st)return `<span>${esc(c.t)}</span>`;
+    const show=st==="bad"?u:st==="miss"?c.k:u;
+    const keyLab=c.k?CAT[c.k]:"nije reakcija";
+    return `<span class="cl ${st}" data-c="${show}" data-lab="${CAT[show]||""}" data-key="${keyLab}" style="${cv(show)};--kc:var(--${c.k||"K"})">${esc(c.t)}</span>`}).join(" ")+"</p>").join("");
+}
+function renderMeter(){
+  $("meter").innerHTML=SC.map((s,i)=>`<div class="mrow"><label for="m${i}"><b>${esc(s[0])}</b>${esc(s[1])}</label><output id="o${i}">${S.st[i]??"–"}</output>
+   <input type="range" id="m${i}" data-m="${i}" min="0" max="10" step="1" value="${S.st[i]??0}" aria-label="${esc(s[1])}, stres 0 do 10"></div>`).join("");
+}
+const fig=$("chart");
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const L=34,R=16,Tp=16,B=30,n=SC.length,x=i=>L+i*(W-L-R)/(n-1),y=v=>Tp+(10-v)*(H-Tp-B)/10;
+  let g="";[0,5,10].forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${v}</text>`});
+  SC.forEach((s,i)=>{if(W>520||i%2===0)g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${i+1}</text>`});
+  const pts=S.st.map((v,i)=>v==null?null:[x(i),y(v)]);
+  let d="",on=false;pts.forEach(p=>{if(p){d+=(on?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);on=true}else on=false});
+  const acc=getComputedStyle(document.documentElement).getPropertyValue("--acc")||"#c8324b";
+  g+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach(p=>{if(p)g+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--bg)" stroke="var(--acc)" stroke-width="3"/>`});
+  if(!d)g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">Pomaknite prvi klizač ispod</text>`;
+  fig.innerHTML=g;fig.style.color="var(--ink)";
+  const set=S.st.map((v,i)=>[v,i]).filter(a=>a[0]!=null);
+  if(set.length>1){const mx=Math.max(...set.map(a=>a[0])),at=set.filter(a=>a[0]===mx).map(a=>SC[a[1]][1].toLowerCase());
+    $("peak").textContent=`Vaš vrhunac stresa (${mx}/10): ${at.join("; ")}. Brojevi na osi označavaju trenutke ispod.`}
+  else $("peak").textContent="Brojevi na osi označavaju trenutke ispod.";
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+function counts(){
+  const t=S.a.filter(x=>x==="T").length,n=S.a.filter(x=>x==="N").length,o=30-t-n;
+  $("cT").textContent=t;$("cN").textContent=n;$("cO").textContent=o;
+  $("tprog").textContent=`${t+n} / 30`;
+  const m=S.a.map((x,i)=>x?null:i+1).filter(Boolean);
+  $("miss").textContent=m.length&&m.length<30?`Niste odgovorili na: ${m.join(", ")}.`:(m.length?"":"Odgovorili ste na sve tvrdnje.");
+  const tg=Object.keys(S.tag).length;$("nTag").textContent=tg;
+  $("aprog").textContent=`Korak ${S.s} od 3 · ${tg} oznaka`;
+  $("pbar").style.width=(S.v==="test"?(t+n)/30*100:S.s/3*100)+"%";
+}
+function step(s){
+  S.s=s;save();[1,2,3].forEach(k=>{$("s"+k).hidden=k!==s});
+  document.querySelectorAll(".steps button").forEach(b=>b.setAttribute("aria-current",+b.dataset.s===s));
+  if(s===2)requestAnimationFrame(draw);
+  if(s===3){$("res").hidden=!S.chk;$("preChk").hidden=S.chk;if(S.chk)renderCheck()}
+  counts();
+}
+function show(v){
+  S.v=v==="analiza"?"analiza":"test";save();
+  $("v-test").hidden=S.v!=="test";$("v-analiza").hidden=S.v!=="analiza";
+  $("tab-test").setAttribute("aria-selected",S.v==="test");$("tab-analiza").setAttribute("aria-selected",S.v==="analiza");
+  if(location.hash!=="#"+S.v)history.replaceState(null,"","#"+S.v);
+  if(S.v==="analiza")step(S.s||1);
+  counts();
+}
+let cur=null;
+function openSheet(n){
+  cur=n;document.querySelectorAll(".cl.sel").forEach(e=>e.classList.remove("sel"));
+  const el=document.querySelector(`#story .cl[data-n="${n}"]`);el&&el.classList.add("sel");
+  $("shq").textContent="„"+CL[n].t+"”";
+  $("shg").innerHTML=Object.keys(CAT).map(k=>`<button data-pick="${k}" style="${cv(k)}">${CATL[k]}</button>`).join("")+
+    `<button class="no" data-pick="">${S.tag[n]?"Ukloni oznaku":"Nije reakcija · zatvori"}</button>`;
+  $("sheet").classList.add("open");$("sheet").setAttribute("aria-hidden","false");
+  $("shg").querySelector("button").focus({preventScroll:true});
+}
+function closeSheet(){$("sheet").classList.remove("open");$("sheet").setAttribute("aria-hidden","true");document.querySelectorAll(".cl.sel").forEach(e=>e.classList.remove("sel"));
+  const el=cur!=null&&document.querySelector(`#story .cl[data-n="${cur}"]`);cur=null;el&&el.focus({preventScroll:true})}
+
+document.addEventListener("click",e=>{
+  const sp=e.target.closest("#story .cl");if(sp){openSheet(+sp.dataset.n);return}
+  const b=e.target.closest("button");
+  if(!b){if(!e.target.closest("#sheet"))closeSheet();return}
+  if(b.dataset.pick!==undefined){if(b.dataset.pick)S.tag[cur]=b.dataset.pick;else delete S.tag[cur];save();const c=cur;renderStory();cur=c;closeSheet();counts();return}
+  if(b.dataset.v){show(b.dataset.v);window.scrollTo({top:0});return}
+  if(b.dataset.s){step(+b.dataset.s);window.scrollTo({top:0});return}
+  if(b.dataset.a){const i=+b.dataset.i;S.a[i]=S.a[i]===b.dataset.a?"":b.dataset.a;save();
+    b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",S.a[i]===x.dataset.a));counts();return}
+  if(b.id==="toA"){show("analiza");window.scrollTo({top:0});return}
+  if(b.id==="doChk"){S.chk=true;save();step(3);return}
+  if(b.id==="unChk"){S.chk=false;save();step(1);window.scrollTo({top:0});return}
+  if(b.id==="resetT"){if(b.dataset.sure){S.a=Array(30).fill("");save();renderQ();counts();b.textContent="Obriši odgovore";delete b.dataset.sure}else{b.dataset.sure=1;b.textContent="Sigurno? Dodirnite opet"}return}
+  if(b.id==="resetA"){if(b.dataset.sure){S.tag={};S.st=Array(SC.length).fill(null);S.chk=false;save();renderStory();renderMeter();b.textContent="Kreni ispočetka";delete b.dataset.sure;step(1);window.scrollTo({top:0})}else{b.dataset.sure=1;b.textContent="Sigurno? Dodirnite opet"}return}
+  if(b.id==="copy"){
+    const t=S.a.filter(x=>x==="T").length,n=S.a.filter(x=>x==="N").length,g=grade();
+    const by=k=>CL.map((c,i)=>S.tag[i]===k?"– "+c.t:null).filter(Boolean).join("\n")||"–";
+    const txt="TEST POZNAVANJA PSIHOLOGIJE\n"+S.a.map((x,i)=>`${i+1}. ${x||"–"}`).join("\n")+`\nZbroj T: ${t}, zbroj N: ${n}\n\nONE FINE DAY – REAKCIJE NA STRES\n`+
+      Object.keys(CAT).map(k=>CATL[k].toUpperCase()+":\n"+by(k)).join("\n\n")+
+      `\n\nRezultat: ${g.ok} točno, ${g.miss} propušteno, ${g.bad} pogrešno\n\nSTRESOMETAR\n`+SC.map((s,i)=>`${s[0]} (${s[1]}): ${S.st[i]??"–"}`).join("\n");
+    const fail=()=>{$("note").textContent="Kopiranje nije uspjelo na ovom uređaju."};
+    try{navigator.clipboard.writeText(txt).then(()=>{$("note").textContent="Kopirano. Možete zalijepiti u bilješke ili poruku."},fail)}catch(err){fail()}
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeSheet();
+  const sp=e.target.closest&&e.target.closest("#story .cl");
+  if(sp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSheet(+sp.dataset.n)}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;if(t.dataset.m===undefined)return;
+  const i=+t.dataset.m;S.st[i]=+t.value;$("o"+i).textContent=t.value;save();draw();
+});
+renderQ();renderStory();renderMeter();
+show(location.hash==="#analiza"?"analiza":location.hash==="#test"?"test":S.v);
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+}
+</script>
+</body>
+</html>
