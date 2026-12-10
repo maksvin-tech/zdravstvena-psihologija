@@ -7,29 +7,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#17191f,#eceef3);--mute:light-dark(#5b6070,#a3a9b8);--sky:light-dark(#e3eef8,#18222f);--line:light-dark(#d7dde6,#2a3340);--card:light-dark(#ffffff,#161b23);--acc:light-dark(#c8324b,#ff6f86);--n:light-dark(#2f4f7a,#8fb3e6)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#17191f,#eceef3);--mute:light-dark(#5b6070,#a3a9b8);--sky:light-dark(#e3eef8,#18222f);--line:light-dark(#d7dde6,#2a3340);--card:light-dark(#ffffff,#161b23);--acc:light-dark(#c8324b,#ff6f86);--n:light-dark(#2f4f7a,#8fb3e6);--sen:light-dark(#e36414,#ff9a52);--aff:light-dark(#6d3fb5,#b392f0)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .top{background:var(--sky);padding:24px 0 20px}
 .back{display:inline-block;font-size:14px;font-weight:600;color:var(--n);text-decoration:none;margin-bottom:10px}
 .kick{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
 .top h1{font-size:clamp(28px,7vw,40px)}
 .top p{margin:10px 0 0;color:var(--mute);max-width:60ch}
+.how{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:h}
+.how li{counter-increment:h;display:flex;gap:10px;font-size:15px}
+.how li::before{content:counter(h);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .prog .wrap{display:flex;justify-content:space-between;padding-top:10px;padding-bottom:10px;font-size:14px;font-weight:600}
 .bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
 main{padding:20px 0 48px}
 .step{margin-top:26px}.step h2{font-size:22px;margin-bottom:6px}
 .step>p{margin:0 0 12px;color:var(--mute)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cs{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 12px;text-align:left;display:flex;gap:10px;align-items:center}
+.cs b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sky);font-family:Literata,serif;font-size:18px}
+.cs span{font-weight:600;font-size:15px;line-height:1.25}
+.cs small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.cs[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.cs[aria-pressed=true] small{color:inherit;opacity:.8}
+.cs[aria-pressed=true] b{background:var(--bg);color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);padding:6px 16px;font-weight:600;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grp{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 0}
+.grp{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+.vig{margin-top:14px;border-left:4px solid var(--acc);background:var(--sky);border-radius:0 14px 14px 0;padding:14px 16px}
+.vig h3{font-size:20px}
+.vig .who{font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 8px}
+.vig p{margin:0 0 8px}
+.vig .role{font-weight:600;margin:10px 0 0}
+details.pt{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.pt summary{font-weight:600;color:var(--n);cursor:pointer;min-height:32px}
+details.pt p{margin:8px 0 0;font-size:15px}
 .d{padding:12px 0;border-bottom:1px solid var(--line)}
 .d p{margin:0 0 8px;font-size:17px;font-weight:600}
 .d p span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums;margin-right:6px}
@@ -54,34 +73,64 @@ main{padding:20px 0 48px}
 .num b{font-family:Literata,serif;font-size:clamp(28px,8vw,38px);line-height:1.1}
 .num small{color:var(--mute);font-size:15px}
 .meter{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+#mS,#pS{background:var(--sen)}#mA,#pA{background:var(--aff)}
+.prof{margin-top:14px;border-radius:12px;border:1px solid var(--line);padding:12px}
+.prof h3{font-size:17px;margin-bottom:8px}
+.pb{display:grid;grid-template-columns:92px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:14px;font-weight:600;margin-top:6px}
+.pb .meter{margin:0;height:12px;border-radius:6px}
+.pb em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.prof p{margin:8px 0 0;font-size:15px}
 .words{margin:14px 0 0;font-size:15px}
 .miss{margin:10px 0 0;font-size:15px;color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
 .note{font-size:14px;color:var(--mute);min-height:1.4em;margin-top:8px}
 .disc{margin-top:22px;background:var(--sky);border-radius:14px;padding:14px 16px}
-.disc h3{font-size:18px;margin-bottom:6px}.disc ul{margin:0;padding-left:20px}
+.disc h3{font-size:18px;margin-bottom:6px}.disc ul{margin:0;padding-left:20px}.disc li{margin-bottom:4px}
+dialog{border:none;border-radius:20px;padding:0;width:min(96vw,560px);max-height:94vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .6)}
+.gc{padding:24px 22px;text-align:center}
+.gc .k{font-size:14px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.gc h2{font-size:clamp(26px,7vw,34px);margin:6px 0 14px}
+.gc .tw{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.gc .tw span{font-family:Literata,serif;font-size:clamp(28px,8vw,40px);font-weight:700;line-height:1.15}
+.gc .gn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gc .gn div{background:var(--sky);border-radius:12px;padding:10px 4px}
+.gc .gn b{display:block;font-family:Literata,serif;font-size:clamp(26px,8vw,36px);line-height:1.1}
+.gc .gn small{font-size:13px;color:var(--mute);font-weight:600}
+.gc .q{margin:16px 0 0;font-size:18px;font-weight:600}
+.gc .btn{margin-top:16px;width:100%}
 footer{color:var(--mute);font-size:13px;padding:0 0 32px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="back" href="./">← Sve vježbe</a>
-  <div class="kick">2. dan · Bol</div>
-  <h1>Mjerenje boli</h1>
+  <div class="kick">2. dan · Bol · grupni zadatak</div>
+  <h1>Tko je pacijent?</h1>
   <p>Skraćeni oblik Melzack-McGillova upitnika o boli (SF-MPQ). Odgovori ostaju samo na vašem uređaju i nikamo se ne šalju.</p>
+  <ol class="how">
+    <li>Vaša grupa dobije jednog pacijenta. Pročitajte njegovu priču.</li>
+    <li>Svatko sam ispuni upitnik u ulozi tog pacijenta: kako bi on opisao svoju bol?</li>
+    <li>Usporedite rezultate u grupi i dogovorite tri riječi koje najbolje opisuju njegovu bol.</li>
+    <li>Pokažite ostalim grupama karticu za pogađanje. Pogađaju koji je to pacijent.</li>
+  </ol>
 </div></header>
 <nav class="prog" aria-label="Napredak"><div class="wrap"><span>Upitnik</span><span id="cnt">0 / 16</span></div><div class="bar"><i id="pbar"></i></div></nav>
 <main class="wrap">
   <section class="step">
-    <h2>1. Koju bol opisujete?</h2>
-    <p>Odaberite jednu bol, prema dogovoru u grupi.</p>
+    <h2>1. Čiju bol opisujete?</h2>
+    <p>Odaberite pacijenta kojeg je dobila vaša grupa.</p>
+    <div class="cases" id="cases" role="group" aria-label="Pacijent"></div>
+    <div id="vig"></div>
+    <p class="grp">Ili opišite stvarnu bol</p>
     <div class="chips" id="pains" role="group" aria-label="Vrsta boli"></div>
   </section>
   <section class="step">
     <h2>2. Kakva je ta bol?</h2>
-    <p>Za svaki opis označite koliko jako ga osjećate.</p>
+    <p id="dhint">Za svaki opis označite koliko jako ga osjećate.</p>
     <div id="desc"></div>
   </section>
   <section class="step">
@@ -89,70 +138,132 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
     <div class="ppi" id="ppi" role="group" aria-label="Sadašnji intenzitet boli"></div>
   </section>
   <section class="res" aria-live="polite">
-    <h2>Vaš rezultat</h2>
-    <p class="for" id="for">Odaberite bol koju opisujete.</p>
+    <h2>Rezultat</h2>
+    <p class="for" id="for">Odaberite čiju bol opisujete.</p>
     <div class="nums">
       <div class="num"><span>Senzorna dimenzija (1–11)</span><b id="sS">0</b> <small>/ 33</small><div class="meter"><i id="mS"></i></div></div>
       <div class="num"><span>Afektivna dimenzija (12–15)</span><b id="sA">0</b> <small>/ 12</small><div class="meter"><i id="mA"></i></div></div>
       <div class="num"><span>Ukupno</span><b id="sT">0</b> <small>/ 45</small><div class="meter"><i id="mT"></i></div></div>
       <div class="num"><span>Sadašnji intenzitet</span><b id="sP">–</b> <small>/ 5</small><div class="meter"><i id="mP"></i></div></div>
     </div>
+    <div class="prof">
+      <h3>Profil boli</h3>
+      <div class="pb"><span>Senzorno</span><div class="meter"><i id="pS"></i></div><em id="pSv">0 %</em></div>
+      <div class="pb"><span>Afektivno</span><div class="meter"><i id="pA"></i></div><em id="pAv">0 %</em></div>
+      <p id="ptxt">Postotak od najvećeg mogućeg rezultata na svakoj dimenziji, da se mogu usporediti.</p>
+    </div>
     <p class="words" id="words"></p>
     <p class="miss" id="miss"></p>
     <div class="row">
+      <button class="btn acc" id="card">Kartica za pogađanje</button>
       <button class="btn pri" id="copy">Kopiraj rezultat</button>
       <button class="btn" id="reset">Obriši odgovore</button>
     </div>
     <p class="note" id="note"></p>
   </section>
   <section class="disc">
-    <h3>Za raspravu u grupi</h3>
+    <h3>Za raspravu</h3>
     <ul>
-      <li>Kojim ste riječima opisali istu vrstu boli? Gdje se vaši opisi razlikuju?</li>
-      <li>Je li kod te boli jača senzorna ili afektivna dimenzija?</li>
+      <li>Jeste li u grupi jednako ocijenili istog pacijenta? Gdje se najviše razlikujete i zašto?</li>
+      <li>Koja dva pacijenta imaju sličan sadašnji intenzitet, a potpuno različit profil boli?</li>
+      <li>Kod koga je afektivna dimenzija najjača? Što je pokreće?</li>
+      <li>Kod kojeg pacijenta upitnik najviše griješi? Što bi vam još pomoglo procijeniti njegovu bol?</li>
       <li>Što ovaj upitnik mjeri, a što jedna brojčana ljestvica od 0 do 10 propušta?</li>
     </ul>
   </section>
 </main>
-<footer class="wrap">Izvor: Melzack, R. (1987). The short-form McGill Pain Questionnaire. <i>Pain</i>, 30, 191–197.</footer>
+<dialog id="dlg" aria-labelledby="gch"><div class="gc" id="gc"></div></dialog>
+<footer class="wrap">Izvor: Melzack, R. (1987). The short-form McGill Pain Questionnaire. <i>Pain</i>, 30, 191–197. Pacijenti su izmišljeni, za potrebe nastave.</footer>
 <script>
+const CASES=[
+ {id:"A",name:"Marko, 23",tag:"rukometaš, ozljeda gležnja",
+  text:["Marko je rukometaš. Prije dva dana u skoku je doskočio na protivnikovu nogu i čuo „pucanj” u gležnju. Gležanj je natečen i modar. Kad stane na nogu, bol sijevne kao nož, a u mirovanju pulsira.","S osobljem se šali i stalno pita kad se može vratiti na trening, jer za tri tjedna igra važnu utakmicu."],
+  point:"Akutna bol nakon ozljede obično je pretežno senzorna: oštra, probadajuća, lupajuća. Ima jasnu funkciju upozorenja i jasan uzrok, a Marko vjeruje da će proći, pa je afektivna dimenzija niska. Za fizioterapeuta su važni i njegova očekivanja i žurba da se vrati na teren."},
+ {id:"B",name:"Vesna, 54",tag:"medicinska sestra, bolna križa",
+  text:["Vesnu križa boli već tri godine. Bol je stalna, „teška kao kamen”, a navečer se širi niz lijevu nogu. Slabo spava, umorna je i razdražljiva.","Bila je kod pet liječnika, a nalazi su „uredni”. Kaže: „Ne znam čime sam ovo zaslužila. Bojim se da ću morati u mirovinu.”"],
+  point:"Kod kronične boli afektivna dimenzija često raste s trajanjem boli: iscrpljenost, nesanica, strah za posao, osjećaj kazne. Vesna i Marko mogu imati sličan sadašnji intenzitet, a potpuno različit profil. Zato kod kronične boli treba biopsihosocijalni pristup, a ne samo pitanje „koliko boli”."},
+ {id:"C",name:"Josip, 68",tag:"nakon amputacije potkoljenice",
+  text:["Josipu su prije četiri mjeseca zbog dijabetesa amputirali desnu potkoljenicu. Uči hodati s protezom. Noću osjeća da ga peče i grči stopalo kojeg više nema, kao da su mu prsti stisnuti u šaku. Ponekad kroz „nogu” sijevne kao struja.","Ne usuđuje se to reći liječniku jer misli da će ga smatrati ludim."],
+  point:"Fantomska bol je paradoksalni oblik boli: boli dio tijela koji ne postoji. To pokazuje da je bol doživljaj koji stvara mozak, a ne samo signal iz tkiva. Josipov strah da će ga smatrati ludim povećava afektivnu dimenziju i može dovesti do toga da bol prešuti. Fizioterapeut može pitati izravno i reći mu da je to česta i poznata pojava."},
+ {id:"D",name:"Stjepan, 76",tag:"treći dan nakon proteze koljena",
+  text:["Stjepan je treći dan nakon ugradnje proteze koljena. Na pitanje kako je, uvijek odgovori: „Dobro, nije to ništa, bilo je i gore.”","Kad ga fizioterapeut podiže iz kreveta, stišće zube, znoji se i čvrsto drži ogradu kreveta. Koljeno savije tek do pola. Lijekove protiv bolova odbija „dok baš ne mora”, jer se ne želi navući.","Ispunite upitnik onako kako bi ga ispunio Stjepan, a ne kako mislite da ga zaista boli."],
+  point:"Samoprocjena nije uvijek pouzdana. Stoičnost, dob, strah od lijekova i želja da bude „dobar pacijent” mogu sniziti rezultat na upitniku, iako ponašanje pokazuje jaku bol. Zato uz upitnik promatramo i ponašanje: izraz lica, zaštitne pokrete i opseg pokreta. Neliječena bol usporava rehabilitaciju."}
+];
 const PAINS=["Zubobolja","Tenzijska glavobolja","Menstrualni (PMS) bolovi","Mišićno-koštana bol (leđa, vrat, ramena)","Vlastito iskustvo boli"];
 const D=["Lupajuća","Isijavajuća","Probadajuća","Oštra","Grči","Izjedajuća","Žareća","Bolna","Teška","Osjetljiva","Prskajuća","Iscrpljujuća","Mučna","Zastrašujuća","Kažnjavajuća"];
 const LV=["Ne osjećam","Slabo","Srednje","Jako"];
 const PPI=["Ne osjećam bol","Osjećam slabu bol","Osjećam neugodnu bol","Osjećam jaku bol","Osjećam strašnu bol","Osjećam nepodnošljivu bol"];
-const KEY="zp-ft-melzack-v1";
-let S={pain:null,d:Array(15).fill(null),ppi:null};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.d))S=s}catch(e){}
+const KEY="zp-ft-melzack-v2";
+const blank=()=>({who:null,d:Array(15).fill(null),ppi:null});
+let S=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.d)&&s.d.length===15)S=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const curCase=()=>CASES.find(c=>c.id===S.who)||null;
+const whoLabel=()=>{const c=curCase();if(c)return "Pacijent "+c.id+": "+c.name+", "+c.tag;
+  if(typeof S.who==="string"&&S.who[0]==="p")return PAINS[+S.who.slice(1)]||null;return null};
 function render(){
-  $("pains").innerHTML=PAINS.map((p,i)=>`<button class="chip" data-p="${i}" aria-pressed="${S.pain===i}">${p}</button>`).join("");
+  $("cases").innerHTML=CASES.map(c=>`<button class="cs" data-w="${c.id}" aria-pressed="${S.who===c.id}"><b>${c.id}</b><span>${esc(c.name)}<small>${esc(c.tag)}</small></span></button>`).join("");
+  $("pains").innerHTML=PAINS.map((p,i)=>`<button class="chip" data-w="p${i}" aria-pressed="${S.who==="p"+i}">${esc(p)}</button>`).join("");
+  const c=curCase();
+  $("vig").innerHTML=c?`<article class="vig"><h3>Pacijent ${c.id}: ${esc(c.name)}</h3><p class="who">${esc(c.tag)}</p>${c.text.map(t=>`<p>${esc(t)}</p>`).join("")}
+    <p class="role">Ispunite upitnik u ulozi ovog pacijenta: kako bi on opisao svoju bol?</p>
+    <details class="pt"><summary>Poanta slučaja (otvorite tek nakon pogađanja)</summary><p>${esc(c.point)}</p></details></article>`:"";
+  $("dhint").textContent=c?"Za svaki opis označite koliko jako bi ga osjećao vaš pacijent.":"Za svaki opis označite koliko jako ga osjećate.";
   $("desc").innerHTML=D.map((d,i)=>(i===0?'<p class="grp">Senzorni opisi</p>':i===11?'<p class="grp">Afektivni opisi</p>':"")+
     `<div class="d"><p><span>${i+1}.</span>${d}</p><div class="sc" role="group" aria-label="${d}">`+
     LV.map((l,v)=>`<button data-i="${i}" data-v="${v}" aria-pressed="${S.d[i]===v}"><b>${v}</b>${l}</button>`).join("")+`</div></div>`).join("");
   $("ppi").innerHTML=PPI.map((p,v)=>`<button data-ppi="${v}" aria-pressed="${S.ppi===v}"><b>${v}</b>${p}</button>`).join("");
   score();
 }
-function score(){
+function calc(){
   const sum=(a,b)=>S.d.slice(a,b).reduce((t,x)=>t+(x||0),0);
-  const s=sum(0,11),a=sum(11,15),t=s+a;
-  $("sS").textContent=s;$("sA").textContent=a;$("sT").textContent=t;$("sP").textContent=S.ppi===null?"–":S.ppi;
-  $("mS").style.width=s/33*100+"%";$("mA").style.width=a/12*100+"%";$("mT").style.width=t/45*100+"%";$("mP").style.width=(S.ppi||0)/5*100+"%";
-  $("for").textContent=S.pain===null?"Odaberite bol koju opisujete.":"Bol: "+PAINS[S.pain];
-  const top=D.map((d,i)=>[d,S.d[i]||0]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);
-  $("words").innerHTML=top.length?"<b>Najizraženiji opisi:</b> "+top.slice(0,5).map(x=>x[0].toLowerCase()+" ("+x[1]+")").join(", "):"";
+  const s=sum(0,11),a=sum(11,15);
+  const top=D.map((d,i)=>[d,S.d[i]||0,i]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]||x[2]-y[2]);
+  return {s,a,t:s+a,ps:Math.round(s/33*100),pa:Math.round(a/12*100),top};
+}
+function profileText(r){
+  if(r.t===0)return "Postotak od najvećeg mogućeg rezultata na svakoj dimenziji, da se mogu usporediti.";
+  const d=r.ps-r.pa;
+  if(Math.abs(d)<10)return "Senzorna i afektivna dimenzija podjednako su izražene.";
+  return d>0?"Pretežno senzorna bol: opisuje se više kakva je bol nego kako se osoba zbog nje osjeća.":"Pretežno afektivna bol: bol jako utječe na raspoloženje i doživljaj osobe.";
+}
+function score(){
+  const r=calc();
+  $("sS").textContent=r.s;$("sA").textContent=r.a;$("sT").textContent=r.t;$("sP").textContent=S.ppi===null?"–":S.ppi;
+  $("mS").style.width=r.s/33*100+"%";$("mA").style.width=r.a/12*100+"%";$("mT").style.width=r.t/45*100+"%";$("mP").style.width=(S.ppi||0)/5*100+"%";
+  $("pS").style.width=r.ps+"%";$("pA").style.width=r.pa+"%";$("pSv").textContent=r.ps+" %";$("pAv").textContent=r.pa+" %";
+  $("ptxt").textContent=profileText(r);
+  const w=whoLabel();
+  $("for").textContent=w?w:"Odaberite čiju bol opisujete.";
+  $("words").innerHTML=r.top.length?"<b>Najizraženiji opisi:</b> "+r.top.slice(0,5).map(x=>x[0].toLowerCase()+" ("+x[1]+")").join(", "):"";
   const done=S.d.filter(x=>x!==null).length+(S.ppi===null?0:1);
   $("cnt").textContent=done+" / 16";$("pbar").style.width=done/16*100+"%";
   const miss=D.map((d,i)=>S.d[i]===null?i+1:null).filter(Boolean);
   $("miss").textContent=done===16?"":"Bez odgovora: "+(miss.length?"opisi "+miss.join(", "):"")+(miss.length&&S.ppi===null?" i ":"")+(S.ppi===null?"sadašnji intenzitet":"")+".";
 }
+function showCard(){
+  const r=calc(),c=curCase();
+  const words=r.top.slice(0,3).map(x=>`<span>${x[0].toLowerCase()}</span>`).join("")||'<span>–</span>';
+  $("gc").innerHTML=`<p class="k">Kartica za pogađanje</p><h2 id="gch">Koji je ovo pacijent?</h2>
+    <div class="tw">${words}</div>
+    <div class="gn"><div><b>${r.ps} %</b><small>senzorno</small></div><div><b>${r.pa} %</b><small>afektivno</small></div><div><b>${S.ppi===null?"–":S.ppi}</b><small>intenzitet / 5</small></div></div>
+    <p class="q">${c?"Marko, Vesna, Josip ili Stjepan?":"Koju bol opisujemo?"}</p>
+    <button class="btn" id="closeCard">Zatvori</button>`;
+  const dl=$("dlg");if(dl.showModal)dl.showModal();else dl.setAttribute("open","");
+}
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.p!==undefined){S.pain=+b.dataset.p}
+  const b=e.target.closest("button");
+  if(e.target===$("dlg")){$("dlg").close();return}
+  if(!b)return;
+  if(b.id==="closeCard"){$("dlg").close();return}
+  if(b.dataset.w!==undefined){S.who=S.who===b.dataset.w?null:b.dataset.w}
   else if(b.dataset.i!==undefined){S.d[+b.dataset.i]=+b.dataset.v}
   else if(b.dataset.ppi!==undefined){S.ppi=+b.dataset.ppi}
-  else if(b.id==="reset"){if(!confirmReset())return;S={pain:null,d:Array(15).fill(null),ppi:null}}
+  else if(b.id==="reset"){if(!confirmReset())return;S=blank()}
   else if(b.id==="copy"){copy();return}
+  else if(b.id==="card"){showCard();return}
   else return;
   save();
   if(b.dataset.i!==undefined){b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));score()}
@@ -162,8 +273,9 @@ let armed=false;
 function confirmReset(){if(armed){armed=false;$("reset").textContent="Obriši odgovore";return true}
   armed=true;$("reset").textContent="Dodirnite ponovno za brisanje";setTimeout(()=>{armed=false;$("reset").textContent="Obriši odgovore"},4000);return false}
 function copy(){
-  const t=["Melzack-McGill (SF-MPQ)","Bol: "+(S.pain===null?"nije odabrana":PAINS[S.pain]),
-    "Senzorna: "+$("sS").textContent+"/33, afektivna: "+$("sA").textContent+"/12, ukupno: "+$("sT").textContent+"/45",
+  const r=calc();
+  const t=["Melzack-McGill (SF-MPQ)","Bol: "+(whoLabel()||"nije odabrana"),
+    "Senzorna: "+r.s+"/33 ("+r.ps+" %), afektivna: "+r.a+"/12 ("+r.pa+" %), ukupno: "+r.t+"/45",
     "Sadašnji intenzitet: "+(S.ppi===null?"–":S.ppi+"/5 ("+PPI[S.ppi].toLowerCase()+")"),
     ...D.map((d,i)=>(i+1)+". "+d+": "+(S.d[i]===null?"–":S.d[i]))].join("\n");
   const ok=()=>$("note").textContent="Rezultat je kopiran.";
