@@ -44,6 +44,11 @@ main{padding:20px 0 48px}
 .chip{min-height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);padding:6px 16px;font-weight:600;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grp{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+.drawbtn{width:100%;min-height:72px;border-radius:16px;border:none;background:var(--acc);color:#fff;font-size:20px;font-weight:700;margin-top:4px}
+.secret{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
+details.alt{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}details.alt summary{cursor:pointer;font-weight:600;color:var(--mute);min-height:32px}details.alt p{color:var(--mute);margin:6px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px;text-align:left}.opts div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;line-height:1.25}.opts b{display:block;font-size:15px}
+.reveal{margin-top:14px;border-radius:14px;background:var(--acc);color:#fff;padding:12px}.reveal b{display:block;font-family:Literata,serif;font-size:clamp(24px,7vw,32px)}
 .vig{margin-top:14px;border-left:4px solid var(--acc);background:var(--sky);border-radius:0 14px 14px 0;padding:14px 16px}
 .vig h3{font-size:20px}
 .vig .who{font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 8px}
@@ -114,23 +119,24 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   <div class="kick">2. dan · Bol · grupni zadatak</div>
   <h1>Tko je pacijent?</h1>
   <p>Skraćeni oblik Melzack-McGillova upitnika o boli (SF-MPQ). Odgovori ostaju samo na vašem uređaju i nikamo se ne šalju.</p>
-  <div class="task"><b>Vaš zadatak</b>Zamislite da ste vi pacijent kojeg je dobila vaša grupa. Ispunite upitnik onako kako bi ga on ispunio.</div>
+  <div class="task"><b>Vaš zadatak</b>Mobitel vam tajno dodijeli jednog pacijenta. Ispunite upitnik onako kako bi ga ispunio on. Nikome ne govorite koga ste dobili!</div>
   <ol class="how">
-    <li><span><b>3 min</b> Dodirnite pacijenta svoje grupe i pročitajte njegovu priču.</span></li>
-    <li><span><b>5 min</b> Svatko sam ocijeni 15 riječi: koliko jako pacijent tako osjeća svoju bol (0 = nimalo, 3 = jako). Zatim označite koliko ga boli sada.</span></li>
-    <li><span><b>3 min</b> U grupi usporedite rezultate i dogovorite tri riječi koje najbolje opisuju njegovu bol.</span></li>
-    <li><span><b>8 min</b> Kad nastavnik prozove vašu grupu, otvorite Karticu za pogađanje i pročitajte je. Ostale grupe pogađaju koji je to pacijent.</span></li>
+    <li><span><b>2 min</b> Dodirnite Izvuci pacijenta i pročitajte njegovu priču. Ne pokazujte je drugima.</span></li>
+    <li><span><b>5 min</b> Sami ocijenite 15 riječi: koliko jako vaš pacijent tako osjeća svoju bol (0 = nimalo, 3 = jako). Zatim označite koliko ga boli sada.</span></li>
+    <li><span><b>8 min</b> U grupi redom otvorite Karticu za pogađanje i pokažite je ostalima. Oni pogađaju koji je to pacijent, a vi zatim dodirnete Otkrij pacijenta.</span></li>
+    <li><span><b>5 min</b> Nastavnik proziva pacijente. Svi koji su imali istog pacijenta usporede kartice: jeste li ga opisali isto?</span></li>
   </ol>
 </div></header>
 <nav class="prog" aria-label="Napredak"><div class="wrap"><span>Upitnik</span><span id="cnt">0 / 16</span></div><div class="bar"><i id="pbar"></i></div></nav>
 <main class="wrap">
   <section class="step">
-    <h2>1. Čiju bol opisujete?</h2>
-    <p>Dodirnite pacijenta kojeg je vaša grupa dobila od nastavnika.</p>
-    <div class="cases" id="cases" role="group" aria-label="Pacijent"></div>
+    <h2>1. Vaš tajni pacijent</h2>
+    <p id="drawhint">Mobitel će nasumično izabrati jednog od četiri pacijenta.</p>
+    <div id="draw"></div>
     <div id="vig"></div>
-    <p class="grp">Ili opišite stvarnu bol</p>
-    <div class="chips" id="pains" role="group" aria-label="Vrsta boli"></div>
+    <details class="alt"><summary>Bez pacijenta: opišite stvarnu bol</summary>
+    <p>Za samostalni rad. Odaberite vrstu boli koju opisujete.</p>
+    <div class="chips" id="pains" role="group" aria-label="Vrsta boli"></div></details>
   </section>
   <section class="step">
     <h2>2. Kakva je ta bol?</h2>
@@ -168,10 +174,10 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   <section class="disc">
     <h3>Za raspravu</h3>
     <ul>
-      <li>Jeste li u grupi jednako ocijenili istog pacijenta? Gdje se najviše razlikujete i zašto?</li>
+      <li>Svi koji su imali istog pacijenta: jeste li ga opisali istim riječima? Gdje se najviše razlikujete i zašto?</li>
       <li>Koja dva pacijenta imaju sličan sadašnji intenzitet, a potpuno različit profil boli?</li>
       <li>Kod koga je afektivna dimenzija najjača? Što je pokreće?</li>
-      <li>Kod kojeg pacijenta upitnik najviše griješi? Što bi vam još pomoglo procijeniti njegovu bol?</li>
+      <li>Kojeg je pacijenta bilo najteže pogoditi? Kod koga upitnik najviše griješi? Što bi vam još pomoglo procijeniti njegovu bol?</li>
       <li>Što ovaj upitnik mjeri, a što jedna brojčana ljestvica od 0 do 10 propušta?</li>
     </ul>
   </section>
@@ -197,7 +203,7 @@ const PAINS=["Zubobolja","Tenzijska glavobolja","Menstrualni (PMS) bolovi","Miš
 const D=["Lupajuća","Isijavajuća","Probadajuća","Oštra","Grči","Izjedajuća","Žareća","Bolna","Teška","Osjetljiva","Prskajuća","Iscrpljujuća","Mučna","Zastrašujuća","Kažnjavajuća"];
 const LV=["Ne osjećam","Slabo","Srednje","Jako"];
 const PPI=["Ne osjećam bol","Osjećam slabu bol","Osjećam neugodnu bol","Osjećam jaku bol","Osjećam strašnu bol","Osjećam nepodnošljivu bol"];
-const KEY="zp-ft-melzack-v2";
+const KEY="zp-ft-melzack-v3";
 const blank=()=>({who:null,d:Array(15).fill(null),ppi:null});
 let S=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.d)&&s.d.length===15)S=s}catch(e){}
@@ -208,10 +214,12 @@ const curCase=()=>CASES.find(c=>c.id===S.who)||null;
 const whoLabel=()=>{const c=curCase();if(c)return "Pacijent "+c.id+": "+c.name+", "+c.tag;
   if(typeof S.who==="string"&&S.who[0]==="p")return PAINS[+S.who.slice(1)]||null;return null};
 function render(){
-  $("cases").innerHTML=CASES.map(c=>`<button class="cs" data-w="${c.id}" aria-pressed="${S.who===c.id}"><b>${c.id}</b><span>${esc(c.name)}<small>${esc(c.tag)}</small></span></button>`).join("");
+  const drawn=!!curCase();
+  $("draw").innerHTML=S.who===null?'<button class="drawbtn" id="drawbtn">Izvuci pacijenta</button>':"";
+  $("drawhint").textContent=drawn?"Ovo je vaš pacijent. Nikome ne govorite koga ste dobili.":S.who===null?"Mobitel će nasumično izabrati jednog od četiri pacijenta.":"Opisujete stvarnu bol. Za pacijenta dodirnite Obriši odgovore.";
   $("pains").innerHTML=PAINS.map((p,i)=>`<button class="chip" data-w="p${i}" aria-pressed="${S.who==="p"+i}">${esc(p)}</button>`).join("");
   const c=curCase();
-  $("vig").innerHTML=c?`<article class="vig"><h3>Pacijent ${c.id}: ${esc(c.name)}</h3><p class="who">${esc(c.tag)}</p>${c.text.map(t=>`<p>${esc(t)}</p>`).join("")}
+  $("vig").innerHTML=c?`<article class="vig"><p class="secret">Tajni pacijent</p><h3>${esc(c.name)}</h3><p class="who">${esc(c.tag)}</p>${c.text.map(t=>`<p>${esc(t)}</p>`).join("")}
     <p class="role">Ispunite upitnik u ulozi ovog pacijenta: kako bi on opisao svoju bol?</p>
     <details class="pt"><summary>Poanta slučaja (otvorite tek nakon pogađanja)</summary><p>${esc(c.point)}</p></details></article>`:"";
   $("dhint").textContent=c?"Za svaku riječ: koliko jako vaš pacijent tako osjeća svoju bol? 0 = nimalo, 3 = jako.":"Za svaki opis označite koliko jako ga osjećate.";
@@ -240,7 +248,7 @@ function score(){
   $("pS").style.width=r.ps+"%";$("pA").style.width=r.pa+"%";$("pSv").textContent=r.ps+" %";$("pAv").textContent=r.pa+" %";
   $("ptxt").textContent=profileText(r);
   const w=whoLabel();
-  $("for").textContent=w?w:"Odaberite čiju bol opisujete.";
+  $("for").textContent=curCase()?"Vaš tajni pacijent: "+curCase().name:(w?w:"Najprije izvucite pacijenta.");
   $("words").innerHTML=r.top.length?"<b>Najizraženiji opisi:</b> "+r.top.slice(0,5).map(x=>x[0].toLowerCase()+" ("+x[1]+")").join(", "):"";
   const done=S.d.filter(x=>x!==null).length+(S.ppi===null?0:1);
   $("cnt").textContent=done+" / 16";$("pbar").style.width=done/16*100+"%";
@@ -253,7 +261,9 @@ function showCard(){
   $("gc").innerHTML=`<p class="k">Kartica za pogađanje</p><h2 id="gch">Koji je ovo pacijent?</h2>
     <div class="tw">${words}</div>
     <div class="gn"><div><b>${r.ps} %</b><small>senzorno</small></div><div><b>${r.pa} %</b><small>afektivno</small></div><div><b>${S.ppi===null?"–":S.ppi}</b><small>intenzitet / 5</small></div></div>
-    <p class="q">${c?"Marko, Vesna, Josip ili Stjepan?":"Koju bol opisujemo?"}</p>
+    <p class="q">${c?"Pogađajte, pa dodirnite Otkrij pacijenta.":"Koju bol opisujemo?"}</p>
+    ${c?`<div class="opts">${CASES.map(x=>`<div><b>${x.id} ${esc(x.name)}</b>${esc(x.tag)}</div>`).join("")}</div>
+    <div id="rv"><button class="btn acc" id="revealBtn">Otkrij pacijenta</button></div>`:""}
     <button class="btn" id="closeCard">Zatvori</button>`;
   const dl=$("dlg");if(dl.showModal)dl.showModal();else dl.setAttribute("open","");
 }
@@ -262,7 +272,9 @@ document.addEventListener("click",e=>{
   if(e.target===$("dlg")){$("dlg").close();return}
   if(!b)return;
   if(b.id==="closeCard"){$("dlg").close();return}
-  if(b.dataset.w!==undefined){S.who=S.who===b.dataset.w?null:b.dataset.w}
+  if(b.id==="revealBtn"){const c=curCase();$("rv").innerHTML=`<div class="reveal">Bio je to<b>${c.id} ${esc(c.name)}</b>${esc(c.tag)}</div>`;return}
+  if(b.id==="drawbtn"){S.who=CASES[Math.floor(Math.random()*CASES.length)].id;save();render();$("vig").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.w!==undefined){if(curCase())return;S.who=S.who===b.dataset.w?null:b.dataset.w}
   else if(b.dataset.i!==undefined){S.d[+b.dataset.i]=+b.dataset.v}
   else if(b.dataset.ppi!==undefined){S.ppi=+b.dataset.ppi}
   else if(b.id==="reset"){if(!confirmReset())return;S=blank()}
