@@ -22,6 +22,9 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .top p{margin:10px 0 0;color:var(--mute);max-width:60ch}
 .how{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:h}
 .how li{counter-increment:h;display:flex;gap:10px;font-size:15px}
+.how li b{display:inline-block;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-right:6px}
+.task{margin:14px 0 0;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:12px 14px;font-weight:600}
+.task b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin-bottom:2px}
 .how li::before{content:counter(h);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .prog .wrap{display:flex;justify-content:space-between;padding-top:10px;padding-bottom:10px;font-size:14px;font-weight:600}
@@ -111,18 +114,19 @@ footer{color:var(--mute);font-size:13px;padding:0 0 32px}
   <div class="kick">2. dan · Bol · grupni zadatak</div>
   <h1>Tko je pacijent?</h1>
   <p>Skraćeni oblik Melzack-McGillova upitnika o boli (SF-MPQ). Odgovori ostaju samo na vašem uređaju i nikamo se ne šalju.</p>
+  <div class="task"><b>Vaš zadatak</b>Zamislite da ste vi pacijent kojeg je dobila vaša grupa. Ispunite upitnik onako kako bi ga on ispunio.</div>
   <ol class="how">
-    <li>Vaša grupa dobije jednog pacijenta. Pročitajte njegovu priču.</li>
-    <li>Svatko sam ispuni upitnik u ulozi tog pacijenta: kako bi on opisao svoju bol?</li>
-    <li>Usporedite rezultate u grupi i dogovorite tri riječi koje najbolje opisuju njegovu bol.</li>
-    <li>Pokažite ostalim grupama karticu za pogađanje. Pogađaju koji je to pacijent.</li>
+    <li><span><b>3 min</b> Dodirnite pacijenta svoje grupe i pročitajte njegovu priču.</span></li>
+    <li><span><b>5 min</b> Svatko sam ocijeni 15 riječi: koliko jako pacijent tako osjeća svoju bol (0 = nimalo, 3 = jako). Zatim označite koliko ga boli sada.</span></li>
+    <li><span><b>3 min</b> U grupi usporedite rezultate i dogovorite tri riječi koje najbolje opisuju njegovu bol.</span></li>
+    <li><span><b>8 min</b> Kad nastavnik prozove vašu grupu, otvorite Karticu za pogađanje i pročitajte je. Ostale grupe pogađaju koji je to pacijent.</span></li>
   </ol>
 </div></header>
 <nav class="prog" aria-label="Napredak"><div class="wrap"><span>Upitnik</span><span id="cnt">0 / 16</span></div><div class="bar"><i id="pbar"></i></div></nav>
 <main class="wrap">
   <section class="step">
     <h2>1. Čiju bol opisujete?</h2>
-    <p>Odaberite pacijenta kojeg je dobila vaša grupa.</p>
+    <p>Dodirnite pacijenta kojeg je vaša grupa dobila od nastavnika.</p>
     <div class="cases" id="cases" role="group" aria-label="Pacijent"></div>
     <div id="vig"></div>
     <p class="grp">Ili opišite stvarnu bol</p>
@@ -210,7 +214,7 @@ function render(){
   $("vig").innerHTML=c?`<article class="vig"><h3>Pacijent ${c.id}: ${esc(c.name)}</h3><p class="who">${esc(c.tag)}</p>${c.text.map(t=>`<p>${esc(t)}</p>`).join("")}
     <p class="role">Ispunite upitnik u ulozi ovog pacijenta: kako bi on opisao svoju bol?</p>
     <details class="pt"><summary>Poanta slučaja (otvorite tek nakon pogađanja)</summary><p>${esc(c.point)}</p></details></article>`:"";
-  $("dhint").textContent=c?"Za svaki opis označite koliko jako bi ga osjećao vaš pacijent.":"Za svaki opis označite koliko jako ga osjećate.";
+  $("dhint").textContent=c?"Za svaku riječ: koliko jako vaš pacijent tako osjeća svoju bol? 0 = nimalo, 3 = jako.":"Za svaki opis označite koliko jako ga osjećate.";
   $("desc").innerHTML=D.map((d,i)=>(i===0?'<p class="grp">Senzorni opisi</p>':i===11?'<p class="grp">Afektivni opisi</p>':"")+
     `<div class="d"><p><span>${i+1}.</span>${d}</p><div class="sc" role="group" aria-label="${d}">`+
     LV.map((l,v)=>`<button data-i="${i}" data-v="${v}" aria-pressed="${S.d[i]===v}"><b>${v}</b>${l}</button>`).join("")+`</div></div>`).join("");
