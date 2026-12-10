@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. dan – Zdravstvena psihologija</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#17191f,#eceef3);--mute:light-dark(#5b6070,#a3a9b8);--sky:light-dark(#e3eef8,#18222f);--line:light-dark(#d7dde6,#2a3340);--card:light-dark(#ffffff,#161b23);--acc:light-dark(#c8324b,#ff6f86);--n:light-dark(#2f4f7a,#8fb3e6);--ok:light-dark(#1d7a4c,#5fd39a);--okbg:light-dark(#e3f4ea,#13281d);--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fbe9e7,#2c1614)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.top{background:var(--sky);padding:24px 0 20px}
+.back{display:inline-block;font-size:14px;font-weight:600;color:var(--n);text-decoration:none;margin-bottom:10px}
+.kick{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.top h1{font-size:clamp(28px,7vw,40px)}
+.top p{margin:10px 0 0;color:var(--mute);max-width:60ch}
+.top p a{color:var(--n);font-weight:600}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:8px;padding-bottom:8px}
+.tab{min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:4px 6px;font-weight:600;font-size:14px;line-height:1.15}
+.tab small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:inherit;opacity:.75}
+.view{padding:20px 0 48px}.view[hidden]{display:none}
+.view>h2{font-size:26px}
+.lead{color:var(--mute);margin:6px 0 0}
+.intro{background:var(--sky);border-radius:14px;padding:14px 16px;margin:16px 0}
+.intro ol{margin:6px 0 0;padding-left:20px}.intro li{margin-bottom:2px}
+h3.sec{font-size:20px;margin:26px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);padding:6px 14px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qbig{margin:14px 0 0;font-family:Literata,serif;font-size:22px;font-weight:700}
+textarea{width:100%;min-height:150px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding:10px 12px;margin-top:10px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin-top:8px;min-height:52px}
+.chk i{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700;margin-top:1px}
+.chk b{display:block}.chk span small{display:block;color:var(--mute);font-size:14px;font-weight:500}
+.chk[aria-pressed=true]{border-color:var(--ink)}
+.chk[aria-pressed=true] i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chk[aria-pressed=true] i::after{content:"✓"}
+.score{margin-top:12px;font-weight:700;font-size:18px}
+.dl{border:2px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+.dl h3{font-size:18px}
+.dl .no{font-size:13px;font-weight:700;color:var(--mute)}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin-top:8px;font-weight:500;min-height:48px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-family:Literata,serif}
+.opt[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.opt[aria-pressed=true] b{background:var(--ink);color:var(--bg)}
+.dl.shown .opt.right{border-color:var(--ok);background:var(--okbg)}
+.dl.shown .opt.right b{background:var(--ok);color:#fff}
+.dl.shown .opt.wrong[aria-pressed=true]{border-color:var(--bad);background:var(--badbg)}
+.why{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--okbg);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.story .sn{width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:16px;line-height:1.45}
+.story .sn[data-flag=true]{border-color:var(--acc);border-width:3px}
+.story .sn .tg{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--acc)}
+.story .sn.res-ok{background:var(--okbg);border-color:var(--ok)}
+.story .sn.res-bad{background:var(--badbg);border-color:var(--bad)}
+.story .sn .fb{display:block;margin-top:6px;font-size:14px;font-weight:600}
+.picker{margin:6px 0 4px;padding:10px;border-radius:12px;background:var(--sky)}
+.picker p{margin:0 0 8px;font-size:14px;font-weight:600}
+.picker .chips{gap:6px}.picker .chip{min-height:40px;min-width:44px;padding:4px 10px}
+details.rights{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.rights summary{font-weight:700;cursor:pointer;min-height:32px}
+details.rights ol{margin:8px 0 0;padding-left:22px}details.rights li{margin-bottom:6px;font-size:15px}
+.card{border-left:4px solid var(--acc);background:var(--sky);border-radius:0 14px 14px 0;padding:14px 16px;margin-top:12px}
+.card h3{font-size:20px}.card p{margin:6px 0 0}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.fold{border-top:1px solid var(--line);margin-top:22px}.fold summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}.fold summary::-webkit-details-marker{display:none}.fold summary::after{content:"▾";margin-left:auto;font-size:20px;color:var(--mute);padding-top:14px}.fold[open] summary::after{content:"▴"}.fold summary h3.sec{margin:16px 0 8px}
+footer{color:var(--mute);font-size:13px;padding:0 0 32px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="./">← Sve vježbe</a>
+  <div class="kick">2. dan · Bol, rehabilitacija, hospitalizacija</div>
+  <h1>Grupne vježbe 2. dana</h1>
+  <p>Sve rješavate na mobitelu. Odgovori ostaju samo na vašem uređaju i nikamo se ne šalju.</p>
+  <p><a href="bol.html">Melzack-McGill: Tko je pacijent? →</a></p>
+</div></header>
+<nav class="tabs" aria-label="Vježbe"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" data-v="grupni">Mjerenje boli<small>4 pitanja</small></button>
+  <button class="tab" role="tab" data-v="bonton">Bonton<small>dileme</small></button>
+  <button class="tab" role="tab" data-v="inspektori">Prava djeteta<small>inspektori</small></button>
+  <button class="tab" role="tab" data-v="dijete">Pripremi dijete<small>uloge</small></button>
+</div></nav>
+<main class="wrap">
+
+<section class="view" id="v-grupni" hidden>
+  <h2>Grupni rad: mjerenje boli</h2>
+  <p class="lead">Tema 3 · Bol</p>
+  <div class="intro"><ol>
+    <li>Odaberite pitanje svoje grupe.</li>
+    <li>10 minuta: jedan član grupe upisuje odgovore grupe u polje ispod.</li>
+    <li>Izlagač čita odgovore s mobitela (3 minute). Ostale grupe dodaju što nedostaje.</li>
+    <li>Uz prezentaciju označite što ste pogodili. Grupa s najviše kvačica pobjeđuje.</li>
+  </ol></div>
+  <div class="chips" id="gq" role="group" aria-label="Pitanje grupe"></div>
+  <div id="gbody"></div>
+</section>
+
+<section class="view" id="v-bonton" hidden>
+  <h2>Bonton: što biste učinili?</h2>
+  <p class="lead">Tema 4 · Komunikacija s osobama s tjelesnim oštećenjem</p>
+  <div class="intro">Za svaku dilemu odaberite što biste vi učinili, pa podignite ruku kad nastavnik prozove vaše slovo. Nakon rasprave dodirnite <b>Otkrij preporuku</b>.</div>
+  <div id="dils"></div>
+  <p class="score" id="dscore"></p>
+  <div class="row"><button class="btn" id="dreset">Obriši odgovore</button></div>
+</section>
+
+<section class="view" id="v-inspektori" hidden>
+  <h2>Bolnički inspektori</h2>
+  <p class="lead">Tema 5 · Lista o pravima djeteta u bolnici</p>
+  <div class="intro"><ol>
+    <li>Pročitajte Lukin dan u bolnici.</li>
+    <li>Dodirnite rečenicu u kojoj je prekršeno neko pravo i odaberite broj prava (može i više).</li>
+    <li>Pazite: neke rečenice opisuju dobru praksu.</li>
+    <li>Kad nastavnik kaže, dodirnite <b>Provjeri</b>. Pobjeđuje grupa s najviše točnih prekršaja.</li>
+  </ol></div>
+  <details class="rights"><summary>Lista o pravima djeteta u bolnici (9 prava)</summary><ol id="rlist"></ol></details>
+  <div class="story" id="story"></div>
+  <p class="score" id="iscore"></p>
+  <div class="row"><button class="btn pri" id="icheck">Provjeri</button><button class="btn" id="ireset">Obriši oznake</button></div>
+  <p class="note">Nakon provjere: sjećate li se vlastitog boravka u bolnici, kao dijete ili s djetetom? Koje je pravo tada bilo poštovano ili prekršeno?</p>
+</section>
+
+<section class="view" id="v-dijete" hidden>
+  <h2>Pripremi dijete</h2>
+  <p class="lead">Tema 5 · Strategije za smanjenje boli i stresa</p>
+  <div class="intro"><ol>
+    <li>Odaberite karticu svoje grupe.</li>
+    <li>5 minuta: odaberite dvije ili tri strategije i podijelite uloge: dijete, fizioterapeut, roditelj.</li>
+    <li>Odglumite pripremu u 2 minute.</li>
+    <li>Dok druge grupe glume, u dijelu <b>Pogađam</b> označite koje strategije prepoznajete.</li>
+  </ol></div>
+  <div class="chips" id="kc" role="group" aria-label="Kartica grupe"></div>
+  <div id="kbody"></div>
+  <h3 class="sec">Naš plan: koje strategije koristimo?</h3>
+  <div id="plan"></div>
+  <details class="fold"><summary><h3 class="sec">Pogađam: što je koristila druga grupa?</h3></summary>
+  <p class="lead">Označite što prepoznajete. Za svaku novu grupu dodirnite Nova scena.</p>
+  <div id="guess"></div>
+  <div class="row"><button class="btn" id="gnew">Nova scena</button></div></details>
+  <details class="fold"><summary><h3 class="sec">Crveni nosovi: što klaun-doktor radi?</h3></summary>
+  <p class="lead">Dok gledate isječak, označite strategije koje prepoznajete.</p>
+  <div id="nos"></div></details>
+</section>
+
+</main>
+<footer class="wrap">Katedra za zdravstvenu psihologiju · Osobe i priče u vježbama su izmišljene, za potrebe nastave.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="zp-ft-dan2-v1";
+let S={tab:"grupni",gq:null,gtext:["","","",""],gchk:[[],[],[],[]],dv:{},dshow:{},flags:{},checked:false,kc:null,plan:[],guess:[],nos:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- 1. Grupni rad ---------- */
+const GQ=[
+ {q:"Zašto mjeriti bol?",pts:[["Bol postaje usporediva","doživljaj pretvaramo u broj ili opis koji svi razumiju"],["Pratimo promjene","je li bol jača, slabija ili drukčija nego prošli put"],["Točnija dijagnoza","obrazac boli pomaže prepoznati uzrok"],["Vrednujemo terapiju","djeluje li postupak, lijek ili vježba"]]},
+ {q:"Što se kod boli može mjeriti?",pts:[["Prag boli","najmanji podražaj koji osoba doživi kao bolan"],["Tolerancija boli","najjači podražaj koji osoba još može podnijeti"],["Jačina","koliko boli, npr. 0–10"],["Lokacija","gdje boli i širi li se"],["Trajanje","akutna, kronična, povremena"],["Kvaliteta","probadajuća, tupa, žareća…"],["Utjecaj na život","san, kretanje, posao, raspoloženje"]]},
+ {q:"Kako mjeriti bol?",pts:[["Prosudbene ljestvice","numerička, vizualno-analogna, verbalna, skala lica"],["Upitnici o boli","McGill-Melzack, BPI"],["Crtež boli","gdje boli i kakva je bol"],["Opažanje ponašanja","lice, glas, pokreti, zaštitno držanje"],["Fiziološki pokazatelji","puls, disanje, EMG, evocirani potencijali"],["Algezimetri","uređaji za mjerenje praga i tolerancije"],["Laboratorijski i klinički pristup","istraživanje naspram stvarne boli pacijenta"]]},
+ {q:"Kod kojih je pacijenata mjerenje boli posebno zahtjevno?",pts:[["Dojenčad i mala djeca","ne mogu opisati bol; opažamo ih i pitamo roditelje"],["Osobe s demencijom","opažajne ljestvice, npr. PAINAD"],["Intenzivna njega, bez svijesti","ljestvice ponašanja, npr. CPOT, BPS"],["Intelektualne teškoće","pomažu skrbnici koji poznaju osobu"],["Jezik i kultura","drugačije riječi i norme izražavanja boli"],["Kronična bol","miješa se s umorom, strahom i depresijom"]]}
+];
+function renderG(){
+  $("gq").innerHTML=GQ.map((g,i)=>`<button class="chip" data-gq="${i}" aria-pressed="${S.gq===i}">${i+1}. grupa</button>`).join("");
+  if(S.gq===null){$("gbody").innerHTML='<p class="note">Odaberite svoju grupu.</p>';return}
+  const g=GQ[S.gq],ch=S.gchk[S.gq];
+  $("gbody").innerHTML=`<p class="qbig">${esc(g.q)}</p>
+   <label class="note" for="gtext">Odgovori grupe</label>
+   <textarea id="gtext" placeholder="Upišite sve čega se grupa sjeti…">${esc(S.gtext[S.gq])}</textarea>
+   <h3 class="sec">Provjera uz prezentaciju</h3><p class="lead">Označite što je vaša grupa navela.</p>
+   ${g.pts.map((p,i)=>`<button class="chk" data-gc="${i}" aria-pressed="${ch.includes(i)}"><i></i><span><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span></button>`).join("")}
+   <p class="score">Pogodili ste ${ch.length} od ${g.pts.length}.</p>`;
+}
+document.addEventListener("input",e=>{if(e.target.id==="gtext"&&S.gq!==null){S.gtext[S.gq]=e.target.value;save()}});
+
+/* ---------- 2. Bonton ---------- */
+const DIL=[
+ {q:"Pacijent u invalidskim kolicima dolazi na terapiju s kćeri. Trebate pitati kako ga boli rame. Kome se obraćate?",o:["Kćeri, jer ona bolje zna kako je otac.","Izravno pacijentu.","Oboma odjednom, pa neka odgovori tko želi."],r:1,w:"Obraćate se izravno pacijentu. Pratnja odgovara samo ako to pacijent želi ili ne može sam odgovoriti."},
+ {q:"Razgovor s osobom u invalidskim kolicima trajat će desetak minuta. Što učinite?",o:["Sjednem tako da budem u razini njezinih očiju.","Ostanem stajati da ne gubimo vrijeme.","Naslonim se na kolica da budem bliže."],r:0,w:"Sjednite u razinu očiju. Ne naslanjajte se na kolica i ne gurajte ih bez pitanja: kolica su dio osobnog prostora."},
+ {q:"Pacijent nakon moždanog udara govori sporo i s naporom. Zastao je usred rečenice.",o:["Dovršim mu rečenicu da mu olakšam.","Kimnem kao da sam razumio i nastavim.","Strpljivo čekam. Ako ga ne razumijem, kažem to i zamolim da ponovi."],r:2,w:"Pričekajte i ne dovršavajte tuđe rečenice. Ne glumite da ste razumjeli. Pitanja na koja se odgovara s da ili ne mogu pomoći."},
+ {q:"Osoba s bijelim štapom stoji na hodniku bolnice i čini se izgubljenom.",o:["Uhvatim je za ruku i odvedem tamo kamo mislim da ide.","Priđem, predstavim se i pitam treba li pomoć.","Ne miješam se, snaći će se sama."],r:1,w:"Priđite, predstavite se i pitajte treba li pomoć. Ako je prihvati, ponudite svoj lakat umjesto da je vučete."},
+ {q:"Na kraju terapije slijepom pacijentu kažete: „Vidimo se sutra!” Što sad?",o:["Ništa, to je uobičajen izraz i u redu je.","Ispričam se zbog nespretnog izraza.","Ubuduće pazim da kažem „Čujemo se sutra”."],r:0,w:"Uobičajeni izrazi poput „vidimo se” su u redu. Pretjerani oprez i ispričavanje stvaraju veću nelagodu."},
+ {q:"Gluha pacijentica dolazi s prevoditeljem znakovnog jezika. Kamo gledate dok govorite?",o:["U prevoditelja, jer on prenosi poruku.","Govorim glasnije i sporije nego inače.","U pacijenticu, i obraćam se njoj."],r:2,w:"Gledate pacijenticu i obraćate se njoj, a ne prevoditelju. Govorite normalnim tempom i ne pokrivajte usta."},
+ {q:"Pas vodič leži pokraj pacijenta u čekaonici. Kolegica ga želi pomaziti.",o:["Neka ga pomazi, to smiruje i psa i pacijenta.","Ne dira ga: pas radi. Ako baš želi, pita vlasnika.","Neka mu da nešto za jelo da se opusti."],r:1,w:"Pas vodič je na poslu. Ne dirajte ga, ne dozivajte i ne hranite bez dopuštenja vlasnika."},
+ {q:"Ponudili ste pomoć pacijentu sa štakama, a on ju je odbio.",o:["Prihvatim odbijanje bez uvrede.","Ipak pomognem, za svaki slučaj.","Objasnim mu zašto mu pomoć ipak treba."],r:0,w:"Prihvatite odbijanje. Osoba najbolje zna što joj treba; pomoć nametnuta bez pristanka oduzima samostalnost."}
+];
+const L="ABC";
+function renderD(){
+  $("dils").innerHTML=DIL.map((d,i)=>{const v=S.dv[i],sh=!!S.dshow[i];
+    return `<article class="dl${sh?" shown":""}"><p class="no">Dilema ${i+1} od ${DIL.length}</p><h3>${esc(d.q)}</h3>
+    ${d.o.map((o,j)=>`<button class="opt ${j===d.r?"right":"wrong"}" data-d="${i}" data-o="${j}" aria-pressed="${v===j}"><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")}
+    ${sh?`<p class="why"><b>Preporuka: ${L[d.r]}.</b> ${esc(d.w)}</p>`:`<div class="row"><button class="btn acc" data-show="${i}">Otkrij preporuku</button></div>`}</article>`}).join("");
+  const shown=Object.keys(S.dshow).filter(k=>S.dshow[k]);
+  const hit=shown.filter(k=>S.dv[k]===DIL[k].r).length;
+  $("dscore").textContent=shown.length?`Vaš odgovor poklapa se s preporukom u ${hit} od ${shown.length} otkrivenih dilema.`:"";
+}
+
+/* ---------- 3. Inspektori ---------- */
+const RIGHTS=["Dijete se prima u bolnicu samo ako se za njega ne može skrbiti kod kuće.","Roditelji smiju biti uz dijete kad god je to u njegovu interesu i sudjelovati u njezi.","Dijete i roditelji suodlučuju o zahvatima; dijete treba zaštititi od nepotrebnih pretraga i postupaka.","Djecu se tretira s poštovanjem njihove ličnosti.","O djeci skrbi osoblje osposobljeno za tjelesne i duševne potrebe djece.","Dijete smije koristiti vlastitu odjeću i osobne predmete.","Djeca se liječe na dječjim odjelima, s djecom slične dobi.","Okolina je opremljena za potrebe djeteta i sigurna.","Dijete ima mogućnost igre, relaksacije i učenja."];
+const STORY=[
+ {t:"Luka ima 7 godina i primljen je u bolnicu zbog prijeloma podlaktice koji treba operirati.",r:[]},
+ {t:"Na dječjem odjelu nema mjesta, pa ga smjeste u sobu s trojicom odraslih pacijenata na kirurgiji.",r:[7,8]},
+ {t:"Mami kažu da posjete traju od 16 do 18 sati i da navečer mora otići kući.",r:[2]},
+ {t:"Sestra mu uzme pidžamu s dinosaurima i plišanog medu „zbog higijene” i da mu bolničku odjeću.",r:[6]},
+ {t:"Anesteziologinja Luki i mami na lutki pokaže masku za anesteziju i objasni što će se događati.",r:[]},
+ {t:"Ujutro u viziti liječnici razgovaraju o njemu iznad njegova kreveta, a njemu nitko ništa ne objasni.",r:[3,4]},
+ {t:"Tehničar mu bez najave vadi krv i kaže: „Ne plači, veliki dečki ne plaču.”",r:[4,5]},
+ {t:"Poslijepodne mu ponovno vade krv jer se prvi nalaz zagubio.",r:[3]},
+ {t:"Igraonica je zatvorena i Luka dva dana leži u krevetu bez knjige i igračke.",r:[9]},
+ {t:"Na otpustu mu fizioterapeutkinja pokaže vježbe za šaku i pohvali ga što je bio hrabar.",r:[]}
+];
+let openS=null;
+function renderI(){
+  $("rlist").innerHTML=RIGHTS.map(r=>`<li>${esc(r)}</li>`).join("");
+  $("story").innerHTML=STORY.map((s,i)=>{const f=S.flags[i]||[];let cls="",fb="";
+    if(S.checked){const viol=s.r.length>0,flagged=f.length>0,hit=f.some(x=>s.r.includes(x));
+      if(viol&&hit){cls="res-ok";fb="Točno. Prekršeno pravo: "+s.r.join(" i ")+"."}
+      else if(viol&&flagged){cls="res-bad";fb="Ovdje je prekršaj, ali drugo pravo: "+s.r.join(" i ")+"."}
+      else if(viol){cls="res-bad";fb="Propušteno. Prekršeno pravo: "+s.r.join(" i ")+"."}
+      else if(flagged){cls="res-bad";fb="Ovo je dobra praksa, nije prekršaj."}}
+    return `<button class="sn ${cls}" data-s="${i}" data-flag="${f.length>0}" aria-expanded="${openS===i}">${esc(s.t)}${f.length?`<span class="tg">Pravo ${f.join(", ")}</span>`:""}${fb?`<span class="fb">${fb}</span>`:""}</button>`+
+    (openS===i&&!S.checked?`<div class="picker"><p>Koje je pravo prekršeno?</p><div class="chips">${RIGHTS.map((r,k)=>`<button class="chip" data-r="${k+1}" data-si="${i}" aria-pressed="${f.includes(k+1)}">${k+1}</button>`).join("")}<button class="chip" data-clear="${i}">Nije prekršaj</button></div></div>`:"")}).join("");
+  if(S.checked){let ok=0,miss=0,fp=0,total=0;STORY.forEach((s,i)=>{const f=S.flags[i]||[];if(s.r.length){total++;if(f.some(x=>s.r.includes(x)))ok++}else if(f.length)fp++});
+    $("iscore").textContent=`Pronašli ste ${ok} od ${total} prekršaja`+(fp?`, a ${fp} ${fp===1?"rečenicu s dobrom praksom":"rečenice s dobrom praksom"} ste krivo označili.`:".");}
+  else $("iscore").textContent="";
+}
+
+/* ---------- 4. Pripremi dijete ---------- */
+const KIDS=[
+ {n:"Mia, 4 godine",t:"Prvi put ima inhalaciju i respiratornu fizioterapiju s maskom na licu. Čim vidi masku, okreće glavu i plače."},
+ {n:"Petar, 7 godina",t:"Treba mu izvaditi krv iz vene. Prošli put je vrištao i otimao se, pa su ga morala držati dvije sestre."},
+ {n:"Ema, 10 godina",t:"Dan nakon operacije koljena prvi put treba ustati i hodati sa štakama. Boji se da će jako boljeti."},
+ {n:"Leon, 14 godina",t:"Nakon opeklina ima bolne vježbe istezanja kože ruke. Pred mamom odbija surađivati i kaže da mu ništa ne treba."}
+];
+const STRAT=[
+ ["Informiranje o postupku","pokazati instrumente i prostor, objasniti što će se događati, koliko traje i zašto"],
+ ["Senzorne informacije","što će dijete osjetiti: zvukovi, mirisi, temperatura, vrsta boli"],
+ ["Trening relaksacije","polagano duboko disanje, opuštanje mišića"],
+ ["Distrakcija","pjesma, slikovnica, razgovor, igra, mobitel"],
+ ["Samohrabrenje","rečenice koje dijete govori sebi: brzo će biti gotovo"],
+ ["Zamišljanje","vođena imaginacija: plaža, bicikl, rođendan, superjunak"],
+ ["Terapija igrom","igra doktora, postupak na lutki, ispravljanje krivih predodžbi"],
+ ["Modeliranje","pokazati kako se drugo dijete dobro nosi s postupkom"],
+ ["Pokus","isprobati strategiju ili postupak u igri uloga ili u mašti"],
+ ["Potkrepljivanje","pohvala ili mala nagrada za trud"],
+ ["Priprema roditelja","smiriti roditelja i reći mu kako može pomoći djetetu"]
+];
+const stratList=(key)=>STRAT.map((s,i)=>`<button class="chk" data-st="${key}" data-i="${i}" aria-pressed="${S[key].includes(i)}"><i></i><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span></button>`).join("")+
+  `<p class="score">${S[key].length?"Označeno: "+S[key].length:""}</p>`;
+function renderK(){
+  $("kc").innerHTML=KIDS.map((k,i)=>`<button class="chip" data-k="${i}" aria-pressed="${S.kc===i}">Kartica ${i+1}</button>`).join("");
+  const k=S.kc===null?null:KIDS[S.kc];
+  $("kbody").innerHTML=k?`<article class="card"><h3>${esc(k.n)}</h3><p>${esc(k.t)}</p></article>`:'<p class="note">Odaberite karticu svoje grupe.</p>';
+  $("plan").innerHTML=stratList("plan");$("guess").innerHTML=stratList("guess");$("nos").innerHTML=stratList("nos");
+}
+
+/* ---------- navigacija ---------- */
+const VIEWS=["grupni","bonton","inspektori","dijete"];
+function show(v){if(!VIEWS.includes(v))v="grupni";S.tab=v;
+  VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));}
+function renderAll(){renderG();renderD();renderI();renderK()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.classList.contains("tab")){show(d.v);history.replaceState(null,"","#"+d.v);save();window.scrollTo(0,0);return}
+  if(d.gq!==undefined){S.gq=+d.gq;renderG()}
+  else if(d.gc!==undefined){const a=S.gchk[S.gq],i=+d.gc;a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);renderG()}
+  else if(d.d!==undefined){S.dv[d.d]=+d.o;renderD()}
+  else if(d.show!==undefined){S.dshow[d.show]=true;renderD()}
+  else if(b.id==="dreset"){S.dv={};S.dshow={};renderD()}
+  else if(d.s!==undefined){if(S.checked)return;openS=openS===+d.s?null:+d.s;renderI()}
+  else if(d.r!==undefined){const a=S.flags[d.si]||(S.flags[d.si]=[]),r=+d.r;a.includes(r)?a.splice(a.indexOf(r),1):a.push(r);a.sort((x,y)=>x-y);renderI()}
+  else if(d.clear!==undefined){delete S.flags[d.clear];openS=null;renderI()}
+  else if(b.id==="icheck"){S.checked=true;openS=null;renderI()}
+  else if(b.id==="ireset"){S.flags={};S.checked=false;openS=null;renderI()}
+  else if(d.k!==undefined){S.kc=+d.k;renderK()}
+  else if(d.st!==undefined){const a=S[d.st],i=+d.i;a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);renderK()}
+  else if(b.id==="gnew"){S.guess=[];renderK()}
+  else return;
+  save();
+});
+renderAll();
+show((location.hash||"").slice(1)||S.tab);
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+</script>
+</body>
+</html>
